@@ -1,0 +1,242 @@
+{
+    "version": 1,
+    "author": "Antigravity",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-stm32-bluepill",
+            "id": "stm",
+            "top": 0,
+            "left": 0,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-ssd1306",
+            "id": "oled",
+            "top": -80,
+            "left": 100,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-potentiometer",
+            "id": "pot_speed",
+            "top": 150,
+            "left": -50,
+            "attrs": {
+                "label": "Accelerator"
+            }
+        },
+        {
+            "type": "wokwi-potentiometer",
+            "id": "pot_rpm",
+            "top": 150,
+            "left": 80,
+            "attrs": {
+                "label": "RPM"
+            }
+        },
+        {
+            "type": "wokwi-slide-switch",
+            "id": "sw_left",
+            "top": 200,
+            "left": -100,
+            "attrs": {
+                "label": "Left Turn"
+            }
+        },
+        {
+            "type": "wokwi-slide-switch",
+            "id": "sw_right",
+            "top": 200,
+            "left": 150,
+            "attrs": {
+                "label": "Right Turn"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led_left",
+            "top": -80,
+            "left": -50,
+            "attrs": {
+                "color": "green",
+                "label": "<-"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led_right",
+            "top": -80,
+            "left": 250,
+            "attrs": {
+                "color": "green",
+                "label": "->"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": -40,
+            "left": -20,
+            "attrs": {
+                "value": "330"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r2",
+            "top": -40,
+            "left": 220,
+            "attrs": {
+                "value": "330"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "stm:A9",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "stm:A10",
+            "$serialMonitor:TX",
+            "",
+            []
+        ],
+        [
+            "oled:VCC",
+            "stm:3.3V",
+            "red",
+            []
+        ],
+        [
+            "oled:GND",
+            "stm:GND.1",
+            "black",
+            []
+        ],
+        [
+            "oled:SCL",
+            "stm:B6",
+            "yellow",
+            []
+        ],
+        [
+            "oled:SDA",
+            "stm:B7",
+            "green",
+            []
+        ],
+        [
+            "pot_speed:VCC",
+            "stm:3.3V",
+            "red",
+            []
+        ],
+        [
+            "pot_speed:GND",
+            "stm:GND.2",
+            "black",
+            []
+        ],
+        [
+            "pot_speed:SIG",
+            "stm:A0",
+            "orange",
+            []
+        ],
+        [
+            "pot_rpm:VCC",
+            "stm:3.3V",
+            "red",
+            []
+        ],
+        [
+            "pot_rpm:GND",
+            "stm:GND.2",
+            "black",
+            []
+        ],
+        [
+            "pot_rpm:SIG",
+            "stm:A1",
+            "blue",
+            []
+        ],
+        [
+            "sw_left:1",
+            "stm:3.3V",
+            "red",
+            []
+        ],
+        [
+            "sw_left:2",
+            "stm:B12",
+            "purple",
+            []
+        ],
+        [
+            "sw_left:3",
+            "stm:GND.3",
+            "black",
+            []
+        ],
+        [
+            "sw_right:1",
+            "stm:3.3V",
+            "red",
+            []
+        ],
+        [
+            "sw_right:2",
+            "stm:B13",
+            "purple",
+            []
+        ],
+        [
+            "sw_right:3",
+            "stm:GND.3",
+            "black",
+            []
+        ],
+        [
+            "led_left:A",
+            "stm:A8",
+            "green",
+            []
+        ],
+        [
+            "led_left:C",
+            "r1:1",
+            "black",
+            []
+        ],
+        [
+            "r1:2",
+            "stm:GND.1",
+            "black",
+            []
+        ],
+        [
+            "led_right:A",
+            "stm:A15",
+            "green",
+            []
+        ],
+        [
+            "led_right:C",
+            "r2:1",
+            "black",
+            []
+        ],
+        [
+            "r2:2",
+            "stm:GND.1",
+            "black",
+            []
+        ]
+    ],
+    "dependencies": {}
+}
